@@ -6,8 +6,15 @@ import authRoutes from "./routes/authRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
 import logger from "./utils/logger.js";
 import errorHandler from './middlewares/errorMiddleware.js';
+import cors from "cors";
 
 const app = express();
+app.use(cors({
+  origin: "http://localhost:5173", // frontend URL
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use(cookieParser());
 dotenv.config();

@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gradient-to-br from-slate-900 to-emerald-800 text-gray-100
+
+ font-inter min-h-screen;
+}
