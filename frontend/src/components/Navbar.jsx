@@ -9,13 +9,13 @@ const Navbar = () => {
 
   const handleLogout = async () => {
     try {
-      // ✅ Call backend logout API
+     
       await api.post("/auth/logout");
 
-      // ✅ Clear any local tokens (just in case)
+     
       localStorage.removeItem("token");
 
-      // ✅ Show success toast
+    
       toast.success("Logged out successfully!", {
         position: "top-right",
         autoClose: 2000,
@@ -25,7 +25,6 @@ const Navbar = () => {
         theme: "light",
       });
 
-      // ✅ Redirect to login page after short delay
       setTimeout(() => navigate("/"), 1500);
     } catch (error) {
       console.error("Logout failed:", error);

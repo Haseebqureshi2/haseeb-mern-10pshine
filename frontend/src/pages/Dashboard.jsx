@@ -75,7 +75,7 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-teal-100 text-gray-800">
-      <Navbar /> {/* ✅ light navbar */}
+      <Navbar /> 
 
       <div className="p-6 max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">

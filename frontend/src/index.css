@@ -7,3 +7,57 @@ body {
 
  font-inter min-h-screen;
 }
+
+/* ✅ Editor container: fixed height, scrollable, rounded, clean border */
+.quill-editor .ql-container {
+  min-height: 250px !important;
+  max-height: 400px; /* Prevents it from growing endlessly */
+  overflow-y: auto; /* Adds scroll if content is long */
+  border-radius: 0 0 0.5rem 0.5rem;
+  border: 1px solid #d1d5db; /* Tailwind gray-300 */
+  background-color: #fff;
+}
+
+/* ✅ The editable content area */
+.quill-editor .ql-editor {
+  min-height: 200px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937; /* text-gray-800 */
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+/* ✅ Toolbar styling */
+.quill-editor .ql-toolbar {
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-bottom: none;
+}
+
+/* ✅ Subtle shadow + rounded corners for modern look */
+.quill-editor {
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ✅ Smooth scrollbar for all browsers */
+.quill-editor .ql-container::-webkit-scrollbar {
+  width: 8px;
+}
+.quill-editor .ql-container::-webkit-scrollbar-thumb {
+  background-color: #9ca3af; /* gray-400 */
+  border-radius: 4px;
+}
+.quill-editor .ql-container::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7280; /* gray-500 */
+}
+
+.quill-editor .ql-container::-webkit-scrollbar-thumb {
+  background-color: #10b981; 
+}
+.quill-editor .ql-container::-webkit-scrollbar-thumb:hover {
+  background-color: #059669; 
+}
+
