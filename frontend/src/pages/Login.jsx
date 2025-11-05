@@ -14,6 +14,10 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (!form.email || !form.password) {
+      setError("Email and password are required");
+      return;
+    }
     try {
       await api.post("/auth/login", form);
       navigate("/dashboard");
@@ -28,7 +32,7 @@ const Login = () => {
         <h2 className="text-2xl font-bold text-center text-emerald-600 mb-6">
           Welcome Back
         </h2>
-        <form onSubmit={handleSubmit}>
+        <form data-testid="login-form" onSubmit={handleSubmit}>
           <InputField
             label="Email"
             type="email"
@@ -45,12 +49,12 @@ const Login = () => {
             onChange={handleChange}
             placeholder="Enter your password"
           />
-          {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
-         <p className="text-right text-sm mb-4">
-  <Link to="/forgot-password" className="text-emerald-600 hover:underline">
-    Forgot Password?
-  </Link>
-</p>
+          {error && <p data-testid="login-error" className="text-red-500 text-sm mb-3">{error}</p>}
+          <p className="text-right text-sm mb-4">
+            <Link to="/forgot-password" className="text-emerald-600 hover:underline">
+              Forgot Password?
+            </Link>
+          </p>
           <button
             type="submit"
             className="w-full bg-emerald-600 text-white py-3 rounded-lg hover:bg-emerald-700 transition duration-300 shadow-md"

@@ -13,7 +13,7 @@ const NoteCard = ({ note, onView, onEdit, onDelete }) => {
       className="p-5 rounded-2xl bg-white hover:bg-emerald-50 transition-all shadow-md hover:shadow-lg border border-gray-200 flex flex-col justify-between"
     >
       <div>
-        <h2 className="text-xl font-semibold text-emerald-700 mb-2">
+        <h2 data-testid="note-title" className="text-xl font-semibold text-emerald-700 mb-2">
           {note.title}
         </h2>
         <div

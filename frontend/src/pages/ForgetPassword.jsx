@@ -11,6 +11,10 @@ const ForgotPassword = () => {
     e.preventDefault();
     setMessage("");
     setError("");
+    if (!email.trim()) {
+      setError("Email is required");
+      return;
+    }
     try {
       const res = await api.post("/auth/forgot-password", { email });
       setMessage(res.data.message);
@@ -35,7 +39,7 @@ const ForgotPassword = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="example@mail.com"
-            required
+           
           />
           {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
           {message && <p className="text-green-600 text-sm mb-2">{message}</p>}

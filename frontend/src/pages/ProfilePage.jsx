@@ -92,7 +92,7 @@ const ProfilePage = () => {
         animate={{ opacity: 1, y: 0 }}
         className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-lg border border-gray-200"
       >
-        <h2 className="text-2xl font-bold text-emerald-700 mb-6 text-center">
+        <h2 data-testid="profile-heading" className="text-2xl font-bold text-emerald-700 mb-6 text-center">
   User Profile
 </h2>
 

@@ -10,7 +10,7 @@ import {
 import api from "../utils/api";
 import NoteCard from "../components/NoteCard";
 import Navbar from "../components/Navbar";
-import ConfirmModal from "../components/ConfirmModal"; 
+import ConfirmModal from "../components/ConfirmModal";
 
 const Dashboard = () => {
   const [notes, setNotes] = useState([]);
@@ -34,7 +34,7 @@ const Dashboard = () => {
     fetchNotes();
   }, []);
 
-   const handleDeleteConfirm = async () => {
+  const handleDeleteConfirm = async () => {
     if (!deleteTarget) return;
     try {
       await api.delete(`/notes/${deleteTarget}`);
@@ -68,14 +68,19 @@ const Dashboard = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-slate-900 to-emerald-800">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-emerald-400"></div>
+        {/* <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-emerald-400"></div> */}
+        <div
+          role="status"
+          className="animate-spin rounded-full h-12 w-12 border-t-4 border-emerald-400"
+        />
+
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-teal-100 text-gray-800">
-      <Navbar /> 
+      <Navbar />
 
       <div className="p-6 max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8">
@@ -87,7 +92,7 @@ const Dashboard = () => {
               <Search className="absolute left-3 top-3 text-gray-400" size={18} />
               <input
                 type="text"
-                placeholder="Search notes..."
+                placeholder="search notes"
                 className="pl-10 pr-4 py-2 rounded-lg bg-white text-gray-800 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-400"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -103,15 +108,13 @@ const Dashboard = () => {
               className="p-2 rounded-lg bg-white border border-gray-300 hover:bg-gray-100 transition"
               title={`Sort by ${sortOrder === "newest" ? "Oldest" : "Newest"}`}
             >
-              {sortOrder === "newest" ? (
-                <SortDesc size={20} />
-              ) : (
-                <SortAsc size={20} />
-              )}
+              {sortOrder === "newest" ? <SortDesc size={20} /> : <SortAsc size={20} />}
             </button>
+
 
             {/* Create Note */}
             <button
+             data-testid="new-note-btn"
               onClick={() => navigate("/create-note")}
               className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 px-4 py-2 rounded-lg font-medium text-white transition shadow-md"
             >
@@ -137,15 +140,15 @@ const Dashboard = () => {
                   note={note}
                   onView={() => navigate(`/note/${note._id}`)}
                   onEdit={() => navigate(`/edit-note/${note._id}`)}
-                  onDelete={() => setDeleteTarget(note._id)} 
+                  onDelete={() => setDeleteTarget(note._id)}
                 />
               ))}
             </AnimatePresence>
           </div>
         )}
-        
+
       </div>
-       <ConfirmModal
+      <ConfirmModal
         isOpen={!!deleteTarget}
         title="Delete Note"
         message="Are you sure you want to delete this note?"

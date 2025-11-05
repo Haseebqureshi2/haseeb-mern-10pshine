@@ -14,9 +14,13 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+     if (!form.name || !form.email || !form.password) {
+    setError("All fields are required");
+    return;
+  }
     try {
       await api.post("/auth/register", form);
-      navigate("/login");
+      navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");
     }
@@ -53,7 +57,7 @@ const Signup = () => {
             onChange={handleChange}
             placeholder="Enter your password"
           />
-          {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
+          {error && <p data-testid="signup-error" className="text-red-500 text-sm mb-3">{error}</p>}
           <button
             type="submit"
             className="w-full bg-emerald-600 text-white py-3 rounded-lg hover:bg-emerald-700 transition duration-300 shadow-md"

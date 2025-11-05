@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Trash2, Edit3 } from "lucide-react";
 import api from "../utils/api";
-import Navbar from "../components/Navbar"; // ✅ Import your existing Navbar
+import Navbar from "../components/Navbar";
 import ConfirmModal from "../components/ConfirmModal";
 const NoteView = () => {
     const { id } = useParams();
@@ -43,7 +43,7 @@ const NoteView = () => {
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-emerald-100 text-gray-800">
-            {/* ✅ Use existing Navbar */}
+
             <Navbar />
 
             {/* Note Content */}
@@ -64,6 +64,7 @@ const NoteView = () => {
                             <Edit3 size={16} /> Edit
                         </button>
                         <button
+                            title="Delete Note"
                             onClick={() => setShowConfirm(true)}
                             className="flex items-center gap-2 bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg text-white text-sm transition"
                         >
@@ -74,9 +75,11 @@ const NoteView = () => {
                 </div>
 
                 <h1 className="text-3xl font-bold text-emerald-700 mb-4">{note.title}</h1>
-                <p className="text-gray-700 whitespace-pre-line leading-relaxed">
-                    {note.content}
-                </p>
+                <div
+                    className="text-gray-700 whitespace-pre-line leading-relaxed prose max-w-none"
+                    dangerouslySetInnerHTML={{ __html: note.content }}
+                ></div>
+
             </div>
             <ConfirmModal
                 isOpen={showConfirm}
