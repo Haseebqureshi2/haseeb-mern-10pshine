@@ -32,7 +32,8 @@
     "start": "node server.js",
     "dev": "nodemon --exec node server.js",
     "test": "mocha --require @babel/register tests/**/*.test.js --timeout 10000 --exit",
-    "test:coverage": "nyc --reporter=text --reporter=html npm run test"
+    "test:coverage": "nyc --reporter=lcov --reporter=text --reporter=html npm run test"
+
   },
   "keywords": [],
   "author": "",

@@ -12,7 +12,7 @@ on:
 
 jobs:
   sonarcloud:
-    name: Analyze with SonarCloud
+    name: Analyze with SonarCloud (Full MERN)
     runs-on: ubuntu-latest
 
     steps:
@@ -32,12 +32,21 @@ jobs:
           cd ../backend && npm ci
           cd ..
 
+      # Run Jest frontend tests with coverage
       - name: Run Jest tests (Frontend)
         run: |
           cd frontend
           npm run test -- --coverage
           cd ..
 
+      # Run Mocha backend tests with nyc coverage
+      - name: Run Mocha tests (Backend)
+        run: |
+          cd backend
+          npx nyc --reporter=lcov --reporter=text mocha "tests/**/*.test.js"
+          cd ..
+
+      # SonarCloud Scan
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@v2
         env:
