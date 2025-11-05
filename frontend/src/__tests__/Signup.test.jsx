@@ -65,7 +65,7 @@ describe("Signup Page", () => {
         email: "john@example.com",
         password: "securepass",
       });
-      expect(mockNavigate).toHaveBeenCalledWith("/login");
+      expect(mockNavigate).toHaveBeenCalledWith("/");
     });
   });
 
