@@ -43,7 +43,8 @@ jobs:
       - name: Run Mocha tests (Backend)
         run: |
           cd backend
-          npx nyc --reporter=lcov --reporter=text mocha "tests/**/*.test.js"
+          export MONGO_URI="mongodb://127.0.0.1:27017/testdb"
+          npm run test:coverage
           cd ..
 
       # SonarCloud Scan
