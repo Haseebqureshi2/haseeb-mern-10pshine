@@ -63,7 +63,7 @@ const Signup = () => {
         </form>
         <p className="mt-4 text-center text-gray-600">
           Already have an account?{" "}
-          <Link to="/login" className="text-emerald-600 hover:underline">
+          <Link to="/" className="text-emerald-600 hover:underline">
             Login here
           </Link>
         </p>

@@ -16,9 +16,10 @@ const NoteCard = ({ note, onView, onEdit, onDelete }) => {
         <h2 className="text-xl font-semibold text-emerald-700 mb-2">
           {note.title}
         </h2>
-        <p className="text-gray-700 text-sm line-clamp-4 mb-3">
-          {note.content}
-        </p>
+        <div
+          className="text-gray-700 text-sm line-clamp-4 mb-3 prose prose-sm max-w-none"
+          dangerouslySetInnerHTML={{ __html: note.content }}
+        />
       </div>
 
       <div className="flex justify-between items-center mt-3 text-gray-600 text-xs">

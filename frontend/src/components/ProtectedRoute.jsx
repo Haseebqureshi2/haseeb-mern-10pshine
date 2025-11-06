@@ -1,16 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
+import api from "../utils/api";
 
 const ProtectedRoute = ({ children }) => {
-  const token = localStorage.getItem("token");
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
 
-  if (!token) {
-    // ✅ If no token, redirect to login
-    return <Navigate to="/" replace />;
-  }
+  useEffect(() => {
+    const verifyAuth = async () => {
+      try {
+        await api.get("/auth/verify");
+        setIsAuthenticated(true);
+      } catch (error) {
+        setIsAuthenticated(false);
+      }
+    };
+    verifyAuth();
+  }, []);
 
-  // ✅ Otherwise, render the child component
-  return children;
+  if (isAuthenticated === null) return null; // optional: add loading spinner
+
+  return isAuthenticated ? children : <Navigate to="/" replace />;
 };
 
 export default ProtectedRoute;
