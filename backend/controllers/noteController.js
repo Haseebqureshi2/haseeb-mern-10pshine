@@ -2,20 +2,17 @@ import Note from "../models/Note.js";
 import logger from "../utils/logger.js";
 
 const getNotes = async (req, res) => {
-    try {
-        const notes = await Note.find({ user: req.user._id }).sort({ createdAt: -1 });
-        if (!notes || notes.length === 0) {
-            logger.info({ userId: req.user._id }, "No notes available for user");
-            return res.status(200).json({ message: "No Notes Available" });
-        }
-        logger.info({ userId: req.user._id, count: notes.length }, "Fetched all notes");
-        res.json(notes);
+  try {
+    const notes = await Note.find({ user: req.user._id }).sort({ createdAt: -1 });
 
-    } catch (error) {
-        logger.error({ error: error.message, userId: req.user._id }, "Error fetching notes");
-        res.status(500).json({ message: error.message });
-    }
-}
+    logger.info({ userId: req.user._id, count: notes.length }, "Fetched all notes");
+    res.status(200).json(notes); // ✅ always send an array
+  } catch (error) {
+    logger.error({ error: error.message, userId: req.user._id }, "Error fetching notes");
+    res.status(500).json({ message: error.message });
+  }
+};
+
 const getOneNote = async (req, res) => {
     try {
         const note = await Note.findById(req.params.id);
