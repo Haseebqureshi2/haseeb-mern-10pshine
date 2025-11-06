@@ -13,6 +13,10 @@ const ResetPassword = () => {
     setMessage("");
     setError("");
     try {
+      if (!password.trim()) {
+      setError("Password cannot be empty");
+      return;
+    }
       const res = await api.post(`/auth/reset-password/${token}`, { password });
       setMessage(res.data.message);
     } catch (err) {
