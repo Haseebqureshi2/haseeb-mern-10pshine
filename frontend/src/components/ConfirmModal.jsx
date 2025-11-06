@@ -6,6 +6,7 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
+         data-testid="delete-modal"
           className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -32,11 +33,14 @@ const ConfirmModal = ({ isOpen, title, message, onConfirm, onCancel }) => {
                 Cancel
               </button>
               <button
+              data-testid="confirm-delete"
                 onClick={onConfirm}
                 className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition"
               >
                 Delete
               </button>
+
+
             </div>
           </motion.div>
         </motion.div>

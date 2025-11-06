@@ -1,0 +1,7 @@
+{
+  "include": ["controllers/**/*.js", "models/**/*.js", "routes/**/*.js", "middleware/**/*.js"],
+  "exclude": ["tests/**/*.test.js", "config/**/*.js"],
+  "reporter": ["text", "lcov", "html"],
+  "all": true,
+  "check-coverage": false
+}

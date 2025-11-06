@@ -36,6 +36,14 @@ const NoteEditor = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!note.title.trim()) {
+    setError("Title cannot be empty");
+    return;
+  }
+  if (!note.content.trim()) {
+    setError("Content cannot be empty");
+    return;
+  }
     setLoading(true);
     try {
       if (id) {
